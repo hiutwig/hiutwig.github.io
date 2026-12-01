@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Eloísa Fróes designed MotifChart’s free photo preview and decided where a subscription should enter the flow.">
+  <title>MotifChart · Seeing a chart before subscribing | Eloísa Fróes</title>
+  <link rel="icon" href="media/favicon.png">
+  <link rel="preload" href="media/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="case.css">
+  <script src="walkthrough.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <div class="site-shell">
+      <a class="wordmark" href="../../index.html">Eloísa Fróes</a>
+      <nav aria-label="Main navigation"><a href="../../about.html">About</a><a href="../">Works</a><a href="https://www.instagram.com/hiutwig/">Playground</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow">MotifChart / Mobile product design / 2026</p>
+      <h1>Seeing a chart before subscribing.</h1>
+      <p class="lead">Would this letter still read as an M on a crochet patch? MotifChart turns images into stitch charts. I moved the subscription prompt so makers could answer that question with their own artwork before paying.</p>
+    </section>
+    <figure class="hero">
+      <div class="hero-board">
+        <div class="hero-cell">
+          <span class="board-label">Source image</span>
+          <div class="sample-stage">
+            <div class="sample"><img width="20" height="20" src="media/monogram.png" alt="A black, stepped M on a blush background."><span aria-hidden="true"></span></div>
+          </div>
+          <p class="board-note">MotifChart monogram · 20 × 20 pixels</p>
+        </div>
+        <div class="hero-cell">
+          <span class="board-label">In the app</span>
+          <div class="controls-stage">
+            <img src="media/create-action.webp" width="1320" height="273" alt="Free preview · Pro to create. The button reads Unlock &amp; Create This Chart.">
+            <img src="media/offer-header.webp" width="1320" height="417" alt="The subscription sheet says Keep Your Chart and shows the maker’s M beside the offer.">
+          </div>
+          <p class="board-note">Create button and subscription sheet detail</p>
+        </div>
+      </div>
+      <figcaption>The same monogram travels from the source image into the offer. A maker can see exactly which chart they’re about to keep.</figcaption>
+    </figure>
+
+    <section class="row"><h2>The challenge</h2><div><p>In the original flow, tapping “Create From Photo” opened the subscription screen before you could pick an image. A photo may look fine at full size, but a gap in a letter can disappear when it’s reduced to a few stitches. The app was asking for a decision before it could show you the result.</p></div></section>
+    <section class="row" id="my-role"><h2>My role</h2><div><p>I decided what makers could try for free, when to ask for Pro, and what they should keep if they closed the offer. I reviewed those decisions in the running app and gave final approval on each iteration.</p><p>Eduardo Furtado, MotifChart’s co-creator, used AI to create automated tests and help write reusable SwiftUI components. I prototyped entirely in code, adjusting those components myself to try different versions of the preview and upgrade flow. Eduardo implemented each iteration I approved and refactored the purchase logic shared across the app. We kept our style guide and design system in a dedicated Codex project, where we documented each design decision and the resulting pattern for reuse in other flows.</p></div></section>
+
+    <section class="statement"><h2>Let makers try the grid. Ask for Pro when they want to keep it.</h2><p>Moving the offer later created a second design problem. Someone could spend time adjusting a chart and then be surprised by the price. I kept the Pro badge at the entry point and put “Free preview · Pro to create” next to the button. That sets the expectation while there’s still time to choose.</p></section>
+
+    <section class="walkthrough" aria-labelledby="flow-title">
+      <div class="walk-heading"><h2 id="flow-title">From photo to editable chart</h2><p>Follow the iPhone screens, including both ways out of the offer.</p></div>
+      <div class="walk-layout">
+        <nav class="step-nav" aria-label="Screens in the walkthrough">
+          <ol>
+            <li><a href="#entry"><span class="step-mark" aria-hidden="true">01</span>Open the photo tool</a></li>
+            <li><a href="#choose"><span class="step-mark" aria-hidden="true">02</span>Choose a source</a></li>
+            <li><a href="#preview"><span class="step-mark" aria-hidden="true">03</span>Adjust the preview</a></li>
+            <li><a href="#inspect"><span class="step-mark" aria-hidden="true">04</span>Inspect the canvas</a></li>
+            <li><a href="#offer"><span class="step-mark" aria-hidden="true">05</span>Open the offer</a></li>
+          </ol>
+          <p class="outcome-label">After the offer</p>
+          <ul>
+            <li><a href="#return"><span class="step-mark" aria-hidden="true">↳</span>Return to the preview</a></li>
+            <li><a href="#editor"><span class="step-mark" aria-hidden="true">↳</span>Continue with Pro</a></li>
+          </ul>
+        </nav>
+        <div class="screens">
+          <article class="screen" id="entry" aria-labelledby="entry-title">
+            <div class="phone-stage"><a href="media/projects.webp" aria-label="Enlarge Projects screenshot"><img width="1320" height="2868" src="media/projects.webp" alt="Projects lists Create From Photo with a Pro badge."></a></div>
+            <div class="screen-copy"><h3 id="entry-title" tabindex="-1">Open the photo tool</h3><p>The Pro badge is visible in Projects. Tapping “Create From Photo” opens the tool and lets a maker try it.</p><a class="next" href="#choose">Choose a source <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="screen" id="choose" aria-labelledby="choose-title">
+            <div class="phone-stage"><a href="media/source.webp" aria-label="Enlarge source selection screenshot"><img loading="lazy" width="1320" height="2868" src="media/source.webp" alt="Create From Photo offers Photo and Emoji &amp; Stickers as image sources."></a></div>
+            <div class="screen-copy"><h3 id="choose-title" tabindex="-1">Choose a source</h3><p>A maker can start with a photo, an emoji, or a sticker. For this example I’m using our two-color M, which makes changes to the outline easy to spot.</p><a class="next" href="#preview">See the free preview <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="screen" id="preview" aria-labelledby="preview-title">
+            <div class="phone-stage"><a href="media/preview.webp" aria-label="Enlarge free preview screenshot"><img loading="lazy" width="1320" height="2868" src="media/preview.webp" alt="The free screen shows the M on a 64 × 64 canvas, the source image, palette controls, and the Unlock &amp; Create This Chart button."></a></div>
+            <div class="screen-copy"><h3 id="preview-title" tabindex="-1">Adjust the preview</h3><p>The maker can change grid size and color count, then judge the result. Here the 20-pixel source is shown on a 64 × 64 canvas with two colors.</p><a class="next" href="#inspect">Inspect the canvas <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="screen" id="inspect" aria-labelledby="inspect-title">
+            <div class="phone-stage"><a href="media/inspect.webp" aria-label="Enlarge full canvas screenshot"><img loading="lazy" width="1320" height="2868" src="media/inspect.webp" alt="The expanded canvas preview shows the M at a larger scale."></a></div>
+            <div class="screen-copy"><h3 id="inspect-title" tabindex="-1">Inspect the canvas</h3><p>The full-screen preview makes it easier to check the narrow gap in the M. Back in setup, “Unlock &amp; Create This Chart” is the action that opens the offer.</p><a class="next" href="#offer">See the offer <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="screen" id="offer" aria-labelledby="offer-title">
+            <div class="phone-stage"><a href="media/offer.webp" aria-label="Enlarge subscription sheet detail"><img loading="lazy" width="1320" height="1815" src="media/offer.webp" alt="A detail of the Keep Your Chart sheet with the monogram, over the dimmed free preview."></a></div>
+            <div class="screen-copy"><h3 id="offer-title" tabindex="-1">Open the offer</h3><p>I kept the artwork in the sheet and named what subscribing unlocks. The detail shown here is the top of the offer. From here a maker has two paths.</p><div class="paths"><a class="next" href="#return">Close the offer <span aria-hidden="true">→</span></a><a class="next" href="#editor">View with Pro access <span aria-hidden="true">→</span></a></div></div>
+          </article>
+          <article class="screen" id="return" aria-labelledby="return-title">
+            <div class="phone-stage"><a href="media/preview.webp" aria-label="Enlarge retained preview screenshot"><img loading="lazy" width="1320" height="2868" src="media/preview.webp" alt="Back in the free preview, the M, its 64 × 64 canvas, and the two chosen colors are intact."></a></div>
+            <div class="screen-copy"><h3 id="return-title" tabindex="-1">Return to the preview</h3><p>Closing the offer returns the maker to the same image, grid size, and palette. They can keep adjusting the chart without choosing their photo again.</p><a class="next" href="#offer">Back to the offer <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="screen" id="editor" aria-labelledby="editor-title">
+            <div class="phone-stage"><a href="media/editor.webp" aria-label="Enlarge chart editor screenshot"><img loading="lazy" width="1320" height="2868" src="media/editor.webp" alt="MotifChart Monogram is open on the editable stitch grid with drawing tools and its two-color palette."></a></div>
+            <div class="screen-copy"><h3 id="editor-title" tabindex="-1">Continue with Pro</h3><p>A successful purchase or restore continues the pending creation request. This screenshot shows the resulting editor in a separate session with Pro access.</p><a class="next" href="#entry">Restart the walkthrough <span aria-hidden="true">↺</span></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="outcomes" aria-labelledby="outcomes-title">
+      <h2 id="outcomes-title">Where the maker lands</h2>
+      <div class="outcome-pair">
+        <figure><h3>Offer closed</h3><a href="media/preview.webp" aria-label="Enlarge the free preview after closing the offer"><img loading="lazy" width="1320" height="1605" src="media/return-detail.webp" alt="The M is still in Canvas Preview, and the photo editing controls are available."></a><figcaption>The free preview retains the source and grid. The maker can change either and try again.</figcaption></figure>
+        <figure><h3>Pro active</h3><a href="media/editor.webp" aria-label="Enlarge the editable project with Pro access"><img loading="lazy" width="1320" height="1605" src="media/editor-detail.webp" alt="MotifChart Monogram on its editable grid, with undo, image, ruler, and grid controls."></a><figcaption>The same M is now an editable project. This view was captured with Pro already active.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="row scale"><h2>One rule across six workflows</h2><div><p>I used the same question for each tool. When is the maker ready to use what they’ve made? For a chart, that means creating an editable project. For a palette, it means saving the colors. Both flows use the same SwiftUI offer header. Each supplies its own preview image, wording, and action to resume when Pro is unlocked.</p>
+      <table><caption class="sr-only">What makers can preview and which action requires Pro in each workflow</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Free to preview</th><th scope="col">Requires Pro</th></tr></thead><tbody>
+        <tr><th scope="row">Photo chart</th><td>A photo on a stitch grid</td><td>Create the editable project</td></tr>
+        <tr><th scope="row">Photo palette</th><td>Colors sampled from a photo</td><td>Save the palette</td></tr>
+        <tr><th scope="row">Reference fill</th><td>The current and proposed fills side by side</td><td>Apply the fill</td></tr>
+        <tr><th scope="row">Repeat Lab</th><td>Variations of a repeating motif</td><td>Save a variation or create a project</td></tr>
+        <tr><th scope="row">Motion pixel art</th><td>A clip converted into pixel art</td><td>Save the project or export the clip</td></tr>
+        <tr><th scope="row">Image export</th><td>The image with premium settings</td><td>Export with those settings</td></tr>
+      </tbody></table></div></section>
+    <section class="row"><h2>Testing the decision in code</h2><div><p>One automated UI test opens “Create From Photo” as a free user. It checks that the preview opens first, that “Unlock &amp; Create This Chart” is disabled before an image is chosen, and that canceling leaves the project count unchanged. We can rerun that sequence whenever the shared component changes.</p></div></section>
+    <section class="row"><h2>What shipped</h2><div><p>Version 1.2.1 brought this pattern to iPhone and iPad. Image export also gained “Use Free Settings,” so a maker who declines Pro still has a way to finish the export.</p><p>Eduardo instrumented purchases and project creation as separate events. The question I’d use to evaluate the photo flow is how often a maker who unlocks a chart actually gets it into their library.</p><p><a href="https://apps.apple.com/us/app/motifchart/id6759369469">View MotifChart on the App Store ↗</a></p></div></section>
+    <nav class="case-end" aria-label="Case study navigation"><a href="../">Back to works →</a></nav>
+  </main>
+  <footer><div class="site-shell"><p>© Eloísa Fróes 2026</p><a href="https://www.linkedin.com/in/eloisafroes">LinkedIn</a></div></footer>
+</body>
+</html>
